@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraBooks — Explore Stories</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons (Simple, lightweight SVG icons loaded dynamically via JS) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">A</div>
+        <span>AuraBooks</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Browse</a>
+        <a href="cart.html" class="cart-nav-btn" id="cart-nav-btn">
+          <i data-lucide="shopping-cart"></i>
+          <span>Cart</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <h1 class="hero-title">Find Your Next Great Story</h1>
+        <p class="hero-subtitle">Explore our handpicked collection of bestselling literature, self-improvement guides, memoirs, and science fiction thrillers.</p>
+        <div class="search-wrapper">
+          <span class="search-icon"><i data-lucide="search"></i></span>
+          <input type="text" id="search-input" class="search-input" placeholder="Search by title or author...">
+        </div>
+      </section>
+
+      <!-- Book Catalog Section -->
+      <section class="catalog-section">
+        <div class="grid-title-row">
+          <h2>Featured Collection</h2>
+        </div>
+        
+        <div id="books-grid" class="books-grid">
+          <!-- Dynamically populated via app.js -->
+          <div class="no-results">Loading books...</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Book Details Modal -->
+  <div id="details-modal" class="modal-overlay">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modal-close-btn">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="modal-body">
+        <div class="modal-cover-column">
+          <div id="modal-cover" class="modal-cover">
+            <span class="cover-title" id="modal-cover-title"></span>
+            <span class="cover-author" id="modal-cover-author"></span>
+          </div>
+        </div>
+        <div class="modal-info-column">
+          <h2 class="modal-title" id="modal-book-title">Book Title</h2>
+          <div class="modal-author" id="modal-book-author">by Author Name</div>
+          
+          <div class="modal-desc-title">Description</div>
+          <p class="modal-desc" id="modal-book-desc">
+            Book description goes here...
+          </p>
+          
+          <div class="modal-action-row">
+            <div class="modal-price-box">
+              <span class="modal-price-label">Price</span>
+              <span class="modal-price" id="modal-book-price">$0.00</span>
+            </div>
+            <button class="btn btn-primary" id="modal-add-to-cart-btn">
+              <i data-lucide="shopping-cart"></i>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div>&copy; 2026 AuraBooks. All rights reserved.</div>
+      <div>Designed with Vanilla HTML, CSS, and JS</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

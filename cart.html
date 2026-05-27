@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Cart — AuraBooks</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">A</div>
+        <span>AuraBooks</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Browse</a>
+        <a href="cart.html" class="cart-nav-btn active" id="cart-nav-btn">
+          <i data-lucide="shopping-cart"></i>
+          <span>Cart</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="container">
+      
+      <div class="cart-layout" id="cart-layout-container">
+        
+        <!-- Cart Items Section -->
+        <section class="cart-items-section">
+          <h1 class="cart-title">Your Cart</h1>
+          
+          <div class="cart-table-header">
+            <span>Book Details</span>
+            <span>Price</span>
+            <span>Quantity</span>
+            <span>Total</span>
+          </div>
+          
+          <div id="cart-list" class="cart-list">
+            <!-- Dynamically populated via cart.js -->
+            <div class="cart-empty-state">Loading cart...</div>
+          </div>
+        </section>
+
+        <!-- Summary Panel -->
+        <aside class="summary-panel" id="cart-summary-panel">
+          <h2 class="summary-title">Order Summary</h2>
+          <div class="summary-row">
+            <span>Items (<span id="summary-items-count">0</span>)</span>
+            <span id="summary-items-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span style="color: var(--success); font-weight: 600;">FREE</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total Price</span>
+            <span id="summary-total">$0.00</span>
+          </div>
+          <button class="btn btn-primary checkout-btn" id="checkout-btn">
+            Proceed to Checkout
+          </button>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div>&copy; 2026 AuraBooks. All rights reserved.</div>
+      <div>Designed with Vanilla HTML, CSS, and JS</div>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>
